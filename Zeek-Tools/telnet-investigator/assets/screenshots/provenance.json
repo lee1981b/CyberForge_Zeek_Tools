@@ -1,0 +1,34 @@
+[
+  {
+    "image": "demo-input-lines.png",
+    "image_sha256": "1d51ee7260fed726b6e188db22a69f6da5fafb0bf65f01fca9d877d715207afb",
+    "date": "2026-11-15",
+    "type": "Rendered view of actual synthetic Zeek output",
+    "source_files": [
+      {
+        "file": "cf_telnet_commands.log",
+        "sha256": "fd0b513734ff332098f4b198f6933e1a02205fdb6ffa920e7baa0cf9a259de65"
+      },
+      {
+        "file": "cf_telnet_sessions.log",
+        "sha256": "85ddce3344be7bf7e642bd48d62e8f23d5023583e7b800791ac58755b1af1b7c"
+      }
+    ]
+  },
+  {
+    "image": "demo-session-summary.png",
+    "image_sha256": "5a1485c2fe40915dc5762c4f9747d2e296e911a7c6353845a3b622d8f431f490",
+    "date": "2026-11-15",
+    "type": "Rendered view of actual synthetic Zeek output",
+    "source_files": [
+      {
+        "file": "cf_telnet_sessions.log",
+        "sha256": "85ddce3344be7bf7e642bd48d62e8f23d5023583e7b800791ac58755b1af1b7c"
+      },
+      {
+        "file": "cf_telnet_stream.log",
+        "sha256": "abec1db34e6989e58e36dfca700e288c5635411972f7f237665765b25e2abb53"
+      }
+    ]
+  }
+]

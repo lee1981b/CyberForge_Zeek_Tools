@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  repository:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,9 +21,26 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Check Bash syntax
-        run: |
-          find tools tests scripts -type f -name '*.sh' -print0 |
-            xargs -0 -r -n 1 bash -n
-      - name: Run epochutc regression tests
+      - name: Check repository and epochutc
         run: bash tests/run-tests.sh
+
+  zeek:
+    needs: repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Prepare identified Zeek runtime
+        run: docker pull zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0
+      - name: Prepare pinned extraction dependency
+        run: |
+          git clone --quiet https://github.com/hosom/file-extraction.git "$RUNNER_TEMP/file-extraction"
+          git -C "$RUNNER_TEMP/file-extraction" checkout --detach a8f214c9f4aad1282e9f525daf4cdcf2b8864a16
+      - name: Run offline Zeek comparisons
+        run: |
+          bash tests/run-zeek-tests.sh \
+            --image zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0 \
+            --package-dir "$RUNNER_TEMP/file-extraction"

@@ -22,8 +22,8 @@ errors, and examples.
 From the repository root:
 
 ```bash
-bash tools/epochutc/epochutc.sh --help
-bash tools/epochutc/install.sh --user
+bash Zeek-Tools/epochutc/epochutc.sh --help
+bash Zeek-Tools/epochutc/install.sh --user
 ```
 
 From this tool's directory:
@@ -41,4 +41,4 @@ correct failure exit codes, piped input, GNU `gdate` fallback, and an optional
 nine-digit display. It passes the decimal timestamp directly to GNU date;
 it does not convert timestamps through shell floating-point calculations.
 
-[Back to the toolbox](../../README.md)
+[Tools index](../README.md) · [Repository home](../../README.md)

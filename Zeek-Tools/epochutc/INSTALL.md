@@ -24,7 +24,7 @@ copies only the already-downloaded `epochutc.sh`; it downloads nothing.
 ## Option A: installer, for your account
 
 ```bash
-bash tools/epochutc/install.sh --user
+bash Zeek-Tools/epochutc/install.sh --user
 ```
 
 Destination: `$HOME/.local/bin/epochutc`. Running the installer without options
@@ -52,7 +52,7 @@ shell will run; use `hash -r` in Bash after replacing an existing command.
 ## Option B: installer, system-wide
 
 ```bash
-sudo bash tools/epochutc/install.sh --system
+sudo bash Zeek-Tools/epochutc/install.sh --system
 ```
 
 Destination: `/usr/local/bin/epochutc`.
@@ -60,7 +60,7 @@ Destination: `/usr/local/bin/epochutc`.
 Inside a Linux container where you already have a root shell:
 
 ```bash
-bash tools/epochutc/install.sh --system
+bash Zeek-Tools/epochutc/install.sh --system
 ```
 
 The installer does not elevate privileges itself. `--system` requires root;
@@ -69,7 +69,7 @@ choose `--user` or an explicitly writable prefix instead for unprivileged use.
 ## Option C: a custom prefix
 
 ```bash
-bash tools/epochutc/install.sh --prefix "$HOME/cyberforge"
+bash Zeek-Tools/epochutc/install.sh --prefix "$HOME/cyberforge"
 "$HOME/cyberforge/bin/epochutc" 0
 ```
 
@@ -87,10 +87,10 @@ To deliberately upgrade an existing copy after reviewing it:
 
 ```bash
 # Per-user installation:
-bash tools/epochutc/install.sh --user --force
+bash Zeek-Tools/epochutc/install.sh --user --force
 
 # Or system-wide installation:
-sudo bash tools/epochutc/install.sh --system --force
+sudo bash Zeek-Tools/epochutc/install.sh --system --force
 ```
 
 `--force` creates an `epochutc.backup.<random-suffix>` file in the destination
@@ -109,7 +109,7 @@ destination="$HOME/.local/bin/epochutc"
 if [ -e "$destination" ] || [ -L "$destination" ]; then
     printf 'Not overwriting existing path: %s\n' "$destination" >&2
 else
-    install -m 0755 tools/epochutc/epochutc.sh "$destination"
+    install -m 0755 Zeek-Tools/epochutc/epochutc.sh "$destination"
 fi
 ```
 
@@ -120,7 +120,7 @@ if [ -e /usr/local/bin/epochutc ] || [ -L /usr/local/bin/epochutc ]; then
     printf '%s\n' 'Not overwriting existing /usr/local/bin/epochutc' >&2
 else
     sudo install -d -m 0755 /usr/local/bin
-    sudo install -m 0755 tools/epochutc/epochutc.sh /usr/local/bin/epochutc
+    sudo install -m 0755 Zeek-Tools/epochutc/epochutc.sh /usr/local/bin/epochutc
 fi
 ```
 
@@ -131,7 +131,7 @@ own backup first, or use the installer's explicit `--force` path.
 ## No-install use
 
 ```bash
-bash tools/epochutc/epochutc.sh 1762865412.453821
+bash Zeek-Tools/epochutc/epochutc.sh 1762865412.453821
 ```
 
 No files are written by the converter.
@@ -146,7 +146,7 @@ using the repository as build context:
 
 ```dockerfile
 # Your base image must already provide Bash and GNU coreutils.
-COPY tools/epochutc/epochutc.sh /usr/local/bin/epochutc
+COPY Zeek-Tools/epochutc/epochutc.sh /usr/local/bin/epochutc
 RUN chmod 0755 /usr/local/bin/epochutc
 ```
 

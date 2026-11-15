@@ -3,8 +3,8 @@
 # Local tests use temporary directories only, never /usr/local/bin.
 set -uo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-TOOL=$ROOT/tools/epochutc/epochutc.sh
-INSTALLER=$ROOT/tools/epochutc/install.sh
+TOOL=$ROOT/Zeek-Tools/epochutc/epochutc.sh
+INSTALLER=$ROOT/Zeek-Tools/epochutc/install.sh
 BASH_BIN=$(type -P bash)
 DATE_BIN=$(type -P date)
 TMP=$(mktemp -d)
@@ -44,6 +44,9 @@ stdin_case() {
     shift
     printf '%s' "$payload" | "$BASH_BIN" "$TOOL" "$@"
 }
+
+python3 "$ROOT/tests/check-repository.py" || exit 1
+python3 "$ROOT/tests/test-repository-checks.py" || exit 1
 
 printf 'CyberForge epochutc test suite\n\n'
 check 'converter syntax' "$BASH_BIN" -n "$TOOL"

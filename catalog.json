@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "The CyberForge Zeek Tools and Cheat-Sheets",
+  "updated": "2026-11-15",
+  "packages": [
+    {
+      "id": "epochutc",
+      "name": "epochutc",
+      "kind": "tool",
+      "path": "Zeek-Tools/epochutc",
+      "version": "1.0.0",
+      "entrypoint": "epochutc.sh",
+      "runtime": "Bash + GNU date"
+    },
+    {
+      "id": "telnet-investigator",
+      "name": "Telnet Investigator",
+      "kind": "tool",
+      "path": "Zeek-Tools/telnet-investigator",
+      "version": "0.2.0",
+      "entrypoint": "cyberforge-telnet-investigator.zeek",
+      "runtime": "Zeek; tested on 9.0.1"
+    },
+    {
+      "id": "telnet-stream",
+      "name": "Telnet Stream Inspector",
+      "kind": "tool",
+      "path": "Zeek-Tools/telnet-stream",
+      "version": "0.3.0",
+      "entrypoint": "cyberforge-telnet-stream.zeek",
+      "runtime": "Zeek; tested on 9.0.1"
+    },
+    {
+      "id": "zeek-file-extraction",
+      "name": "Zeek File Extraction",
+      "kind": "guide",
+      "path": "Zeek-Cheat-Sheets/zeek-file-extraction",
+      "version": "0.2.0",
+      "runtime": "Zeek 9.0.1 demo + Python 3.10+ host"
+    }
+  ]
+}

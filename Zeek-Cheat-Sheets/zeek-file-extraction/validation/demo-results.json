@@ -1,0 +1,230 @@
+{
+  "builtin_known_hash": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "CHq4UB1xzd1O2w0Vd",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "EXTRACT",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "0.000000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "68",
+      "total_bytes": "68",
+      "missing_bytes": "0",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+      "extracted_cutoff": "F",
+      "extracted_size": "-"
+    },
+    "recovered": [
+      {
+        "path": "extracted_files/extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+        "bytes": 68,
+        "sha256": "0fadd6ecb56227344f1b1a21eecf4595446334cdd8a4bd3eab436f5f951cf46e"
+      }
+    ]
+  },
+  "package_known_hash": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "COnU2w2gjmn6kearp2",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "EXTRACT",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "0.000000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "68",
+      "total_bytes": "68",
+      "missing_bytes": "0",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "HTTP-FUttIv2V9JWegQQOj7.txt",
+      "extracted_cutoff": "F",
+      "extracted_size": "-"
+    },
+    "recovered": [
+      {
+        "path": "extracted_files/HTTP-FUttIv2V9JWegQQOj7.txt",
+        "bytes": 68,
+        "sha256": "0fadd6ecb56227344f1b1a21eecf4595446334cdd8a4bd3eab436f5f951cf46e"
+      }
+    ]
+  },
+  "builtin_ten_mib_cap": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "CDwHmY3GQaO9mu6hi1",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "EXTRACT",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "153.420000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "11200000",
+      "total_bytes": "11200000",
+      "missing_bytes": "0",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+      "extracted_cutoff": "T",
+      "extracted_size": "10485760"
+    },
+    "recovered": [
+      {
+        "path": "extracted_files/extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+        "bytes": 10485760,
+        "sha256": "dc71f4a5f8132446915a63ee736f6ce6e44dc684c2f62fe56ad7f76edb0a9f59"
+      }
+    ]
+  },
+  "package_ten_mib_cap": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "Cp89Bl2TXu3UM15YWb",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "EXTRACT",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "153.420000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "11200000",
+      "total_bytes": "11200000",
+      "missing_bytes": "0",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "HTTP-FUttIv2V9JWegQQOj7.txt",
+      "extracted_cutoff": "T",
+      "extracted_size": "10485760"
+    },
+    "recovered": [
+      {
+        "path": "extracted_files/HTTP-FUttIv2V9JWegQQOj7.txt",
+        "bytes": 10485760,
+        "sha256": "dc71f4a5f8132446915a63ee736f6ce6e44dc684c2f62fe56ad7f76edb0a9f59"
+      }
+    ]
+  },
+  "reported_gap_not_full_recovery": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "Cbzbks2mDI88hiooAl",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "EXTRACT",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "0.090000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "6589",
+      "total_bytes": "6600",
+      "missing_bytes": "11",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+      "extracted_cutoff": "F",
+      "extracted_size": "-"
+    },
+    "recovered": [
+      {
+        "path": "extracted_files/extract-1794708000.07-HTTP-FUttIv2V9JWegQQOj7",
+        "bytes": 6600,
+        "sha256": "f9031cd8d33e6af0026ef292057abf7f7efa1c14767c426a012637ca179b6ac8"
+      }
+    ]
+  },
+  "package_default_does_not_select_plain_text": {
+    "exit_code": 0,
+    "files_record": {
+      "ts": "1794708000.070000",
+      "fuid": "FUttIv2V9JWegQQOj7",
+      "uid": "CZwSIM3ZfbT9SXnBub",
+      "id.orig_h": "192.0.2.10",
+      "id.orig_p": "40000",
+      "id.resp_h": "198.51.100.23",
+      "id.resp_p": "80",
+      "source": "HTTP",
+      "depth": "0",
+      "analyzers": "(empty)",
+      "mime_type": "text/plain",
+      "filename": "-",
+      "duration": "0.000000",
+      "local_orig": "T",
+      "is_orig": "F",
+      "seen_bytes": "68",
+      "total_bytes": "68",
+      "missing_bytes": "0",
+      "overflow_bytes": "0",
+      "timedout": "F",
+      "parent_fuid": "-",
+      "md5": "-",
+      "sha1": "-",
+      "sha256": "-",
+      "extracted": "-",
+      "extracted_cutoff": "-",
+      "extracted_size": "-"
+    },
+    "recovered": []
+  }
+}

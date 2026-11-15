@@ -1,0 +1,25 @@
+{
+  "tool": "telnet-stream",
+  "zeek": "zeek version 9.0.1",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "validation_date": "2026-11-15",
+  "runtime": {
+    "image": "zeek/zeek:9.0.1",
+    "repository_digest": "zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0",
+    "platform": "linux/amd64",
+    "image_id": "sha256:31f7868108575fb808b2c6278d5d72143eba79e3570ad10cc0915d005627ca82"
+  },
+  "checksums_disabled": false,
+  "traffic": "Synthetic generated Ethernet/IPv4 and Ethernet/IPv6 PCAPs only",
+  "native_host_zeek_tested": false,
+  "nas_deployment_tested": false,
+  "script_sha256": "48ebe369cc338ba6def06d1737ab399a0afdf46e3fcec724e84a32935814d72f",
+  "test_sources_sha256": {
+    "tests/fixtures.py": "6574eba13c22e19bec83ab280c1a089b5916ab8ed2f4ea48e22408017f453e82",
+    "tests/run-tests.py": "58f96a4bade0933aebb42fce885f6abe11b4759fa555ecab359f57b8442769b8",
+    "tests/support.py": "c995b2b6c9d7a0b8979ca71960c85b76a43b85573bb9a277b93a1e5c3f4507d0"
+  }
+}

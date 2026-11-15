@@ -1,46 +1,58 @@
-# Adding another CyberForge tool
+# Adding a tool, guide, or standalone script
 
-Keep each tool self-contained and independently installable:
+[Repository home](../README.md) · [Contributing](../CONTRIBUTING.md)
 
-```text
-tools/tool-name/
-|-- README.md
-|-- INSTALL.md
-|-- USAGE.md
-|-- tool-name.sh       # Or the tool's appropriate implementation
-`-- install.sh        # Only when an installer is appropriate
-```
+## Choose the owning area
 
-Describe the actual purpose, supported environment, dependencies, input/output,
-errors, limitations, and any network or filesystem side effects. Add the tool
-to the root README's toolbox table and record changes in `CHANGELOG.md`.
+| Area | Content | Expected entry point |
+| :--- | :--- | :--- |
+| `Zeek-Tools/tool-name/` | A maintained utility or investigation tool | README, actual implementation, usage/loading guide |
+| `Zeek-Cheat-Sheets/guide-name/` | A focused walkthrough and its supporting examples | README, runbook/demo, sources and validation |
+| `Zeek-Scripts/script-name/` | A reviewed standalone policy | README, policy, explicit load instructions and evidence |
 
-For native `.zeek` scripts, explain precisely how to load them and what they
-change. Supply package metadata only when the tool is actually prepared for
-that package manager. Do not load the entire repository by default.
+Keep each package understandable on its own. Explain the purpose, inputs,
+outputs, errors, dependencies, tested runtime, configuration, side effects,
+and limits. Include an installer only when one is useful. Supply `zkg`
+metadata only when that distribution route has actually been prepared.
+Nothing should load the entire repository automatically.
 
-## Review before inclusion
+## Establish provenance before inclusion
 
-A collected third-party script is not automatically ours to redistribute or
-safe to run. Establish its source and licence, retain required attribution,
-review its behaviour/dependencies, and check that its licence is compatible
-with its proposed inclusion. Do not apply this repository's MIT licence to
-someone else's code without permission.
+A collected third-party script is not automatically ours to redistribute.
+Identify its source/revision and licence, retain required notices, and check
+that the intended redistribution is permitted. Do not apply the root MIT
+licence to external code without a basis.
 
-Inspect external requests, command execution, file writes, hard-coded secrets,
-credential/body capture, excessive logging, and resource use. Test explicitly
-against authorized, preferably synthetic data in a suitable isolated setup.
-Record compatibility and known limitations rather than claiming universal
-support based on a successful syntax check.
+Review external requests, command execution, file writes, embedded secrets,
+credential/body capture, excessive logging, and resource use. Validate with
+authorised synthetic data in a suitable environment. Keep unreviewed scripts
+and private research outside the public source tree.
 
-Only approved tools belong in the public toolbox. Keep private review queues,
-real logs, PCAPs, tokens, and unreviewed script collections elsewhere.
+## Make the package discoverable
 
-## Tests and releases
+Add the maintained package to `catalog.json`, the homepage package table,
+its area index, and `docs/VERSIONS.md`. Record the change in the root changelog
+and the package changelog when appropriate. The version must match the
+implementation or guide metadata. A documentation-only placeholder needs no
+invented release number.
 
-Add regression tests covering ordinary input, invalid input, and the tool's
-side effects. Use temporary directories; never write to a developer's actual
-system installation during tests. Keep the CI workflow's permissions minimal.
+Use local relative links for repository content. Add repository/area navigation
+to package READMEs without moving the original implementation away from its
+own documentation. Place package images beside their package, and give result
+images a clear source/provenance record.
 
-Use tool-specific version numbers and tags, for example `epochutc-v1.0.0`, so
-one tool can change without implying that every tool has changed.
+## Validation and hashes
+
+Add meaningful tests for behaviour and side effects. Use temporary output
+locations and synthetic captures; never test by overwriting a real system
+installation or private case evidence. Record compatibility and limits rather
+than inferring universal support from syntax alone.
+
+Create or refresh `PACKAGE.sha256` after reviewing package changes. It lists
+all distributed files except itself. Run repository checks and the relevant
+package suites; [Testing](TESTING.md) explains the current entry points.
+New root/area navigation or documentation should also be inspected visually.
+
+Use independent package versions and package-specific signed release tags.
+A layout migration can keep existing runtime versions when behaviour is
+unchanged; document the migration and refresh content hashes.

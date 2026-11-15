@@ -1,0 +1,20 @@
+[
+  {
+    "image": "verified-recovery.png",
+    "image_sha256": "10b0cba118e35a5eecafacaa0d858dd23e87932ced392e38a95ccf67fca7ac8d",
+    "date": "2026-11-15",
+    "type": "Rendered view of actual synthetic test results",
+    "source": "validation/demo-results.json",
+    "source_sha256": "aa7a245dbb79c4e38957dbf29336283bee3afdcbd64aecebfa59f1eb0226ec89",
+    "known_original_sha256": "0fadd6ecb56227344f1b1a21eecf4595446334cdd8a4bd3eab436f5f951cf46e"
+  },
+  {
+    "image": "cutoff-comparison.png",
+    "image_sha256": "4fb59e3f2d5d7f0d7c805caf17907255e6a72b4059e9c41a7794fb01c45fb29f",
+    "date": "2026-11-15",
+    "type": "Rendered view of actual synthetic test results",
+    "source": "validation/demo-results.json",
+    "source_sha256": "aa7a245dbb79c4e38957dbf29336283bee3afdcbd64aecebfa59f1eb0226ec89",
+    "known_original_sha256": "0fadd6ecb56227344f1b1a21eecf4595446334cdd8a4bd3eab436f5f951cf46e"
+  }
+]

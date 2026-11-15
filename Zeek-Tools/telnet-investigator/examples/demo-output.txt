@@ -1,0 +1,52 @@
+SYNTHETIC DEMONSTRATION | ACTUAL ZEEK 9.0.1 OUTPUT
+
+FILE: cf_telnet_commands.log
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	cf_telnet_commands
+#open	2026-11-15-10-46-01
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	input	interesting	complete	truncated	gap_affected	reason
+#types	time	string	addr	port	addr	port	string	bool	bool	bool	bool	string
+1794708000.070000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	lab-user	F	T	F	F	delimiter
+1794708000.110000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	DEMO_ONLY	F	T	F	F	delimiter
+1794708000.150000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	id	F	T	F	F	delimiter
+1794708000.170000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	pwd	F	T	F	F	delimiter
+1794708000.190000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	curl https://example.invalid/demo	T	T	F	F	delimiter
+1794708000.260000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	whoami	F	F	F	F	connection_state_remove
+#close	2026-11-15-10-46-01
+
+FILE: cf_telnet_sessions.log
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	cf_telnet_sessions
+#open	2026-11-15-10-46-01
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	client_bytes	server_bytes	client_limited	server_limited	client_gap_bytes	server_gap_bytes	end_reason
+#types	time	string	addr	port	addr	port	count	count	bool	bool	count	count	string
+1794708000.260000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	76	50	F	F	0	0	connection_state_remove
+#close	2026-11-15-10-46-01
+
+FILE: cf_telnet_stream.log
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	cf_telnet_stream
+#open	2026-11-15-10-46-01
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	direction	seq	payload_bytes	payload
+#types	time	string	addr	port	addr	port	string	count	count	string
+1794708000.030000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	server_to_client	1	33	CyberForge synthetic lab\x0d\x0alogin: 
+1794708000.050000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	1	2	\xff\xfb
+1794708000.070000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	3	11	\x01lab-user\x0d\x0a
+1794708000.090000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	server_to_client	34	10	Password: 
+1794708000.110000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	14	11	DEMO_ONLY\x0d\x0a
+1794708000.130000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	server_to_client	44	7	\x0d\x0alab$ 
+1794708000.150000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	25	4	id\x0d\x0a
+1794708000.170000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	29	7	pwX\x08d\x0d\x0a
+1794708000.190000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	36	35	curl https://example.invalid/demo\x0d\x0a
+1794708000.210000	CeIGqu3gVu2uewF2Qk	192.0.2.10	40000	198.51.100.23	23	client_to_server	71	6	whoami
+#close	2026-11-15-10-46-01
+

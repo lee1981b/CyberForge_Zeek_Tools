@@ -1,13 +1,17 @@
-# Branding assets
+# CyberForge artwork
 
-The repository homepage uses the account's existing public GitHub avatar by
-URL, alongside blue project badges. The runtime tools do not contact those
-image hosts; those images are only part of the rendered README.
+[Repository home](../README.md)
 
-Store any future original CyberForge banner or logo in this directory and
-reference it with a relative path from the README. Keep artwork provenance
-and permitted use documented. Do not copy the Zeek Project's branding in a way
-that implies official endorsement.
+`cyberforge-zeek-banner.png` is the local homepage banner for **The CyberForge
+Zeek Tools and Cheat-Sheets**. It uses a dark cyber-forge background, electric
+blue/cyan and purple lighting, circuit traces, and an original anvil/network
+emblem. The image replaces the former externally hosted account avatar.
 
-The externally referenced account avatar and third-party marks are not covered
-by this repository's software licence.
+The banner was generated on 15 November 2026 with the built-in image-generation
+tool. Its [design record](BANNER_DESIGN.md) preserves the final prompt and source
+information. The chosen PNG is stored in the repository so it travels with
+the README; no external avatar or image host is needed for the homepage artwork.
+
+The project artwork follows the root [MIT licence](../LICENSE). It does not use
+an official Zeek logo or imply Zeek Project endorsement. Package-specific
+synthetic result images remain with their respective tools and guides.

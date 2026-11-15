@@ -4,5 +4,11 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.svg text eol=lf
+*.zeek text eol=lf
+*.py text eol=lf
+*.json text eol=lf
 *.png binary
 *.jpg binary
+
+# Preserve whitespace that is part of the actual synthetic payload transcript.
+Zeek-Tools/telnet-investigator/examples/demo-output.txt whitespace=-blank-at-eol,-blank-at-eof

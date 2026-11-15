@@ -1,0 +1,18 @@
+CYBERFORGE | TELNET STREAM INSPECTOR 0.3.0
+Offline TCP/23 originator payload. Sensitive content may be present.
+A missing gap flag does not establish a complete capture.
+========================================
+
+TELNET UID: Ct35S72mIQbzHhcvi2
+CONNECTION: 192.0.2.10:40000/tcp -> 198.51.100.23:23/tcp
+FIRST_OBSERVED_TS: 1794708000.050000
+CLIENT_BYTES_KEPT: 76
+CLIENT_LIMITED: F
+CLIENT_GAP_BYTES: 0
+FINISH_REASON: connection_state_remove
+PAYLOAD (escaped; observed bytes concatenated):
+\xff\xfb\x01lab-user\x0d\x0aDEMO_ONLY\x0d\x0aid\x0d\x0apwX\x08d\x0d\x0acurl https://example.invalid/demo\x0d\x0awhoami
+========================================
+
+ADMITTED_SESSIONS: 1
+SKIPPED_PAYLOAD_CHUNKS: 0

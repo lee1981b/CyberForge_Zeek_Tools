@@ -1,0 +1,22 @@
+{
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "package_commit": "a8f214c9f4aad1282e9f525daf4cdcf2b8864a16",
+  "image": "zeek/zeek:9.0.1",
+  "date": "2026-11-15",
+  "guide_version": "0.2.0",
+  "runtime_version": "zeek version 9.0.1",
+  "repository_digest": "zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0",
+  "platform": "linux/amd64",
+  "checksums_disabled": false,
+  "nas_deployment_tested": false,
+  "source_hashes": {
+    "policies/builtin-all.zeek": "81bdea4c6e752db0fdfb804c60e21ef801b369d0de3d7ea40073760259f99322",
+    "policies/package-all.zeek": "0bd287c1c473984982fdd1aed6d255dcfd066a300c21be468a382234ecd0a511",
+    "tests/fixtures.py": "0451ed291ed0df2a0b9046250ac5301684b6957aef025eeb4e861b5375e93903",
+    "tests/run-tests.py": "b03d4e5820201f1e6548c3a7aa00cd750dd819fe10d0864492a72ac27b8ba7c9"
+  }
+}

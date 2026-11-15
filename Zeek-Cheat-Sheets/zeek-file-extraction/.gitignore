@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pcap
+*.pcapng
+*.log
+/extracted_files/
+/test-results/
+/demo/

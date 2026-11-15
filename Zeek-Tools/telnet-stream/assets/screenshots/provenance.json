@@ -1,0 +1,14 @@
+[
+  {
+    "image": "demo-stream.png",
+    "image_sha256": "4888e8c01592c9a5b1668de3c2eacb9998b69827987dd0a46e47e7dd2b78de41",
+    "date": "2026-11-15",
+    "type": "Rendered view of actual synthetic Zeek output",
+    "source_files": [
+      {
+        "file": "demo-output.txt",
+        "sha256": "72eec465edccb24c3530a9f12cad39c210ae2edcc2f2405c76d864eb690df06a"
+      }
+    ]
+  }
+]

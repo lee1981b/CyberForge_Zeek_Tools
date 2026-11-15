@@ -1,156 +1,125 @@
 <div align="center">
-  <a href="https://github.com/lee1981b"><img src="https://avatars.githubusercontent.com/u/134842202?v=4" width="112" height="112" alt="lee1981b GitHub avatar"></a>
-  <h1>The CyberForge<br><sub>Zeek Tools</sub></h1>
-  <p><strong>Small tools. Clear evidence. Practical investigations.</strong></p>
-  <p>
-    <img src="https://img.shields.io/badge/epochutc-1.0.0-007EC6" alt="epochutc version 1.0.0">
-    <img src="https://img.shields.io/badge/Bash-GNU%20date-005A9C" alt="Bash and GNU date">
-    <img src="https://img.shields.io/badge/Runtime-offline-0087BD" alt="Offline runtime">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-007EC6" alt="MIT license"></a>
-  </p>
-  <p><a href="#toolbox">Toolbox</a> &middot; <a href="#quick-start">Quick start</a> &middot; <a href="tools/epochutc/INSTALL.md">Installation</a> &middot; <a href="tools/epochutc/USAGE.md">Usage</a> &middot; <a href="CONTRIBUTING.md">Contributing</a></p>
+  <img src="assets/cyberforge-zeek-banner.png" width="1200" alt="The CyberForge — Zeek Tools and Cheat-Sheets; blue and purple circuit artwork with a forge emblem">
+  <p><strong>Practical tools. Repeatable investigations. Evidence you can check.</strong></p>
+  <p><a href="#package-index">Package index</a> &middot; <a href="#quick-start">Quick start</a> &middot; <a href="Zeek-Tools/README.md">Tools</a> &middot; <a href="Zeek-Cheat-Sheets/README.md">Cheat-sheets</a> &middot; <a href="Zeek-Scripts/README.md">Scripts</a> &middot; <a href="docs/VERSIONS.md">Versions</a></p>
 </div>
 
----
+# The CyberForge | Zeek Tools and Cheat-Sheets
 
-## From an investigation to a useful little tool
+A growing collection built around practical Zeek and DFIR investigations:
+small utilities, focused analysis tools, and guides that show what was run,
+what the output means, and where the evidence ends.
 
-A fractional timestamp in a Zeek log is precise, but not especially friendly
-when you are piecing together an incident timeline. **epochutc** started as a
-small CyberForge command to turn those numbers into readable UTC timestamps.
+Start with a timestamp, inspect a Telnet conversation, or work through a
+known-file extraction. Each package has its own purpose, version,
+dependencies, usage instructions, and validation record. Choose the package
+that answers your investigation question and load it deliberately.
 
-This repository gives that utility a home, with room for future Zeek scripts
-and investigation tools. Each tool lives in its own directory, with its own
-purpose, dependencies, installation instructions, and tests.
+This is an independent community project by **The CyberForge / lee1981b**.
+It is not an official Zeek Project distribution. Nothing in the collection
+is automatically installed or loaded into Zeek.
 
-**Nothing is automatically loaded into Zeek.** Installing one tool does not
-install the rest of the collection. This is an independent community project,
-not an official Zeek Project package.
+## Explore the collection
 
-## Toolbox
-
-| Tool | Purpose | Status |
+| Area | What belongs here | Open |
 | :--- | :--- | :--- |
-| [epochutc](tools/epochutc/) | Convert Unix epoch seconds, including fractional values, to UTC | 1.0.0 |
+| **Zeek-Tools** | Packaged utilities and investigation tools, including `epochutc` and both Telnet tools | [Tools index](Zeek-Tools/README.md) |
+| **Zeek-Cheat-Sheets** | Focused walkthroughs, loadable example profiles, and reproducible demonstrations | [Cheat-sheet index](Zeek-Cheat-Sheets/README.md) |
+| **Zeek-Scripts** | A reserved home for future reviewed standalone policies; currently documentation only | [Script index](Zeek-Scripts/README.md) |
+
+## Package index
+
+| Package | Version | Purpose | Runtime / recorded validation |
+| :--- | :--- | :--- | :--- |
+| [epochutc](Zeek-Tools/epochutc/README.md) | `1.0.0` | Convert Unix epoch seconds, including fractions, to UTC | Bash + GNU date; 93 regression checks |
+| [Telnet Investigator](Zeek-Tools/telnet-investigator/README.md) | `0.2.0` | Inspect both directions, derived input lines, and session context | Zeek 9.0.1; 29 synthetic tests |
+| [Telnet Stream Inspector](Zeek-Tools/telnet-stream/README.md) | `0.3.0` | Read originator payload in an escaped text report | Zeek 9.0.1; 17 synthetic tests |
+| [Zeek File Extraction](Zeek-Cheat-Sheets/zeek-file-extraction/README.md) | `0.2.0` | Compare package and built-in extraction, then verify recovered bytes | Zeek 9.0.1; 12 synthetic tests |
+
+Versions belong to individual packages. The [version index](docs/VERSIONS.md)
+explains the policy; [catalog.json](catalog.json) is the machine-readable
+inventory. A version shown here is not a claim that a matching GitHub release
+or signed tag has been published. See [testing and scope](docs/TESTING.md).
 
 ## Quick start
 
-Requires **Bash and GNU coreutils** on Linux. Zeek is not required to run the
-converter. Always inspect downloaded scripts before installing them.
+From a checkout of this repository:
 
 ```bash
-git clone https://github.com/lee1981b/CyberForge_Zeek_Tools.git
-cd CyberForge_Zeek_Tools
-
-# Test without installing anything.
-bash tools/epochutc/epochutc.sh 1762865412.453821
-
-# Install for your own account; no sudo needed.
-bash tools/epochutc/install.sh --user
-
-# This works even when ~/.local/bin is not yet on PATH.
-"$HOME/.local/bin/epochutc" 1762865412.453821
+# Try epochutc without installing it. Requires Bash and GNU date.
+bash Zeek-Tools/epochutc/epochutc.sh 1762865412.453821
 ```
 
 ```text
 2025-11-11 12:50:12.453821 UTC
 ```
 
-Once `~/.local/bin` is on your `PATH`, simply run:
+For per-user installation and timestamp streams, follow the
+[installation](Zeek-Tools/epochutc/INSTALL.md) and
+[usage](Zeek-Tools/epochutc/USAGE.md) guides. Zeek is not required for `epochutc`.
 
-```bash
-epochutc 1762865412.453821
-```
+For capture analysis, start with the package that fits the task:
 
-System-wide installation, suitable for `/usr/local/bin`:
+- **Read client-side Telnet bytes:** [Stream Inspector example](Zeek-Tools/telnet-stream/README.md#try-the-synthetic-example).
+- **Review both directions and input lines:** [Investigator example](Zeek-Tools/telnet-investigator/README.md#try-the-synthetic-example).
+- **Recover and verify a harmless known file:** [File-extraction Docker demonstration](Zeek-Cheat-Sheets/zeek-file-extraction/DOCKER_DEMO.md).
 
-```bash
-sudo bash tools/epochutc/install.sh --system
-```
+The synthetic examples generate their own demonstration traffic in a file;
+they do not transmit packets or execute the represented input. The Telnet
+tools select TCP destination port 23, which is a selection rule rather than
+protocol confirmation. Capture-derived output can contain plaintext credentials.
 
-Already running as root inside a Linux container? Omit `sudo`. An existing,
-different `epochutc` is **not overwritten by default**; `--force` explicitly
-backs up that copy before replacing it. See the [installation guide](tools/epochutc/INSTALL.md).
+## What the results establish
 
-## A few examples
+The guides separate observed output, source-led explanations, and untested
+operating contexts. A successful synthetic test supports that sample and
+configuration. It does not establish complete capture visibility, safe
+recovered content, command execution, or deployment on another environment.
 
-```bash
-# Several timestamps, preserving their order.
-epochutc 0 1762865412.453821
-
-# Retain nine fractional digits in the displayed result.
-epochutc --nanoseconds 1762865412.453821123
-
-# Zeek TSV logs: extract the ts field, then convert it.
-zeek-cut ts < conn.log | epochutc --stdin
-
-# A text file containing one timestamp per line.
-epochutc --stdin < timestamps.txt
-```
-
-The default output has six fractional digits, matching the original utility.
-Extra fractional digits are truncated in the displayed UTC value, not rounded.
-`--nanoseconds` displays all nine. Input is **seconds**, not milliseconds.
-
-Zeek already provides timestamp formatting through `zeek-cut -u`. This tool
-complements it: a small standalone command for copied timestamps and timestamp
-streams, with explicit fractional output and no requirement to install Zeek.
-See [upstream references](docs/REFERENCES.md).
-
-## Designed to be easy to inspect
-
-The converter runs locally, makes no network requests, and does not modify
-input files. Valid results go to stdout; errors go to stderr. Invalid input
-produces a nonzero exit status while remaining valid timestamps are processed.
-
-The Linux installer sets mode `0755`, supports per-user and system-wide
-locations, refuses destination symlinks, and never edits your shell profile or
-runs `sudo` on your behalf.
+Keep original evidence separate from derived output, use fresh run directories,
+and review gap, cutoff, and limit indicators. [Security and evidence handling](SECURITY.md)
+covers the shared boundaries; each package documents its specific behaviour.
 
 ## Repository layout
 
 ```text
 CyberForge_Zeek_Tools/
-|-- README.md                    # Toolbox home page
-|-- LICENSE                      # MIT licence
-|-- CHANGELOG.md
-|-- CONTRIBUTING.md
-|-- SECURITY.md
-|-- assets/                      # Branding notes / future local artwork
-|-- docs/
-|   |-- ADDING_TOOLS.md           # Pattern for future tools
-|   |-- PUBLISHING.md             # Maintainer's signed publication workflow
-|   |-- REFERENCES.md
-|   `-- TESTING.md
-|-- tools/
-|   `-- epochutc/
-|       |-- epochutc.sh           # The actual standalone utility
-|       |-- install.sh            # Opt-in Linux installer
-|       |-- README.md
-|       |-- INSTALL.md
-|       `-- USAGE.md
-|-- tests/run-tests.sh            # Temporary-directory regression tests
-|-- scripts/publish-github.sh     # First-publication helper, not an installer
-`-- .github/workflows/tests.yml   # Read-only GitHub Actions test workflow
+|-- README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / LICENSE
+|-- catalog.json
+|-- Zeek-Tools/
+|   |-- README.md
+|   |-- epochutc/
+|   |-- telnet-investigator/
+|   `-- telnet-stream/
+|-- Zeek-Cheat-Sheets/
+|   |-- README.md
+|   `-- zeek-file-extraction/
+|-- Zeek-Scripts/
+|   |-- README.md
+|   `-- future-reviewed-scripts/README.md
+|-- assets/                    # Local blue/purple banner and design notes
+|-- docs/                      # Maintenance, versions, testing, and references
+|-- tests/                     # Repository checks and suite entry points
+`-- .github/workflows/tests.yml
 ```
 
-## Development
+## Contribute and maintain
 
 ```bash
+# Offline repository checks and epochutc regression suite.
 bash tests/run-tests.sh
 ```
 
-See [testing and limitations](docs/TESTING.md) for the environment actually
-tested. Future tools should follow the [contribution guide](CONTRIBUTING.md)
-and [tool template](docs/ADDING_TOOLS.md).
+The [testing guide](docs/TESTING.md) covers the full offline Zeek comparison
+suite and its explicitly prepared dependencies. Read
+[Contributing](CONTRIBUTING.md) and [Adding content](docs/ADDING_TOOLS.md)
+before extending the collection. Use the [maintainer workflow](docs/PUBLISHING.md)
+for reviewed, signed Git updates.
 
-## Licence and attribution
-
-Code and documentation are available under the [MIT licence](LICENSE).
-Created by **The CyberForge** / [lee1981b](https://github.com/lee1981b).
-The account avatar is reused by URL for branding; it is not included in the
-software licence. Zeek and third-party names belong to their respective owners.
+Code, documentation, and project artwork use the [MIT licence](LICENSE)
+unless a file states otherwise. Upstream code retains its own licence and
+attribution; no upstream extraction package is bundled here.
 
 ---
 
-<div align="center"><strong>The CyberForge</strong><br>Built from real investigation needs. Shared for others to inspect, use, and improve.</div>
+<div align="center"><strong>The CyberForge</strong><br>Built from investigation needs. Shared with commands, context, and verifiable results.</div>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pcap
+*.pcapng
+*.log
+/cf_telnet_stream.txt
+/test-results/
+/private/
+.env
+.env.*
